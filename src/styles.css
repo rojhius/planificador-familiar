@@ -1,0 +1,143 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lora", Georgia, serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-success: var(--success);
+  --color-m-noelia: var(--m-noelia);
+  --color-m-jordi: var(--m-jordi);
+  --color-m-julia: var(--m-julia);
+  --color-m-nil: var(--m-nil);
+  --color-m-loki: var(--m-loki);
+  --color-m-nami: var(--m-nami);
+  --color-c-medicos: var(--c-medicos);
+  --color-c-colegio: var(--c-colegio);
+  --color-c-actividades: var(--c-actividades);
+  --color-c-casa: var(--c-casa);
+  --color-c-compras: var(--c-compras);
+  --color-c-gestiones: var(--c-gestiones);
+  --color-c-otros: var(--c-otros);
+  --color-c-paseos: var(--c-paseos);
+  --color-c-veterinario: var(--c-veterinario);
+  --color-c-escapadas: var(--c-escapadas);
+  --color-c-comidas: var(--c-comidas);
+  --shadow-soft: 0 1px 2px oklch(0.4 0.05 50 / 6%), 0 8px 24px -12px oklch(0.4 0.05 50 / 18%);
+  --shadow-fab: 0 12px 30px -8px oklch(0.6 0.14 40 / 55%);
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.975 0.014 80);
+  --foreground: oklch(0.27 0.03 45);
+  --card: oklch(0.995 0.006 80);
+  --card-foreground: oklch(0.27 0.03 45);
+  --popover: oklch(0.995 0.006 80);
+  --popover-foreground: oklch(0.27 0.03 45);
+  --primary: oklch(0.63 0.14 40);
+  --primary-foreground: oklch(0.99 0.01 80);
+  --secondary: oklch(0.93 0.035 145);
+  --secondary-foreground: oklch(0.32 0.05 150);
+  --muted: oklch(0.945 0.016 75);
+  --muted-foreground: oklch(0.52 0.03 50);
+  --accent: oklch(0.94 0.05 85);
+  --accent-foreground: oklch(0.35 0.05 60);
+  --destructive: oklch(0.58 0.2 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.02 70);
+  --input: oklch(0.88 0.02 70);
+  --ring: oklch(0.63 0.14 40);
+  --success: oklch(0.62 0.11 150);
+
+  --m-noelia: oklch(0.68 0.13 10);
+  --m-jordi: oklch(0.58 0.09 235);
+  --m-julia: oklch(0.72 0.13 70);
+  --m-nil: oklch(0.62 0.11 150);
+  --m-loki: oklch(0.66 0.05 250);
+  --m-nami: oklch(0.68 0.14 55);
+
+  --c-medicos: oklch(0.66 0.14 18);
+  --c-colegio: oklch(0.62 0.1 245);
+  --c-actividades: oklch(0.6 0.13 320);
+  --c-casa: oklch(0.62 0.1 150);
+  --c-compras: oklch(0.72 0.13 75);
+  --c-gestiones: oklch(0.58 0.06 260);
+  --c-otros: oklch(0.6 0.03 60);
+  --c-paseos: oklch(0.66 0.11 195);
+  --c-veterinario: oklch(0.63 0.14 350);
+  --c-escapadas: oklch(0.68 0.13 45);
+  --c-comidas: oklch(0.62 0.12 115);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+}
+
+@utility card-soft {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility field {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-input);
+  background-color: var(--color-card);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.95rem;
+  &:focus { outline: 2px solid var(--color-ring); outline-offset: 1px; }
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.85rem;
+  background-color: var(--color-card);
+  transition: all 150ms;
+  &[data-on="true"] {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+}
