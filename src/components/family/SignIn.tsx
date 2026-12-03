@@ -86,14 +86,14 @@ export function SignIn({ onDemo }: { onDemo?: () => void } = {}) {
       {mode === "in" && (
         <button onClick={() => go("forgot")} className={linkCls}>¿Has olvidado tu contraseña?</button>
       )}
-      <button onClick={() => go(mode === "in" ? "up" : "in")} className={linkCls}>
-        {mode === "in" ? "¿Primera vez? Crea tu cuenta" : "Volver a entrar"}
-      </button>
+      {mode !== "in" && (
+        <button onClick={() => go("in")} className={linkCls}>Volver a entrar</button>
+      )}
       {mode === "in" && onDemo && (
         <div className="mt-6 border-t pt-5">
           <button type="button" onClick={onDemo}
             className="w-full rounded-full border-2 border-primary py-3 font-bold text-primary transition hover:bg-primary hover:text-primary-foreground">
-            Entrar sin usuario y contraseña
+            Modo invitado
           </button>
         </div>
       )}
