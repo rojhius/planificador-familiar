@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   addDays, addMonths, addWeeks, eachDayOfInterval, endOfMonth, endOfWeek, format, isSameMonth, isToday,
   startOfMonth, startOfWeek,
@@ -30,9 +30,18 @@ type View = "mes" | "semana" | "dia";
 const wk = { weekStartsOn: 1 as const, locale: es };
 
 function CalendarPage() {
-  const { activities, openEditor } = useFamily();
+  const { activities, openEditor, demo, ready } = useFamily();
   const [view, setView] = useState<View>("mes");
   const [cursor, setCursor] = useState(new Date());
+  const opened = useRef<string | null>(null);
+  useEffect(() => {
+    if(!demo || !ready || typeof window === "undefined") return;
+    const id = new URLSearchParams(window.location.search).get("activity");
+    if(!id || opened.current===id) return;
+    const activity=activities.find(a=>a.id===id);
+    if(!activity)return;
+    opened.current=id; setCursor(new Date(activity.date+"T12:00:00")); setView("dia"); openEditor(activity);
+  }, [activities, demo, ready, openEditor]);
 
   const range =
     view === "mes"

@@ -13,8 +13,9 @@ import { useEffect, useState, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { FamilyProvider, useSession } from "../lib/store";
-import { DEMO_ONLY, enterDemo, isDemo, onDemoChange } from "../lib/demo";
+import { DEMO_ONLY, enterDemo, isDemo, onDemoChange, installPlannerBridge } from "../lib/demo";
 import { SignIn, ResetPassword } from "../components/family/SignIn";
+import { PersonalAccess } from "../components/family/PersonalAccess";
 import { supabase } from "@/integrations/supabase/client";
 import { AppShell } from "../components/family/AppShell";
 import { Toaster } from "../components/ui/sonner";
@@ -148,8 +149,11 @@ function Gate() {
   const [resetting, setResetting] = useState(false);
   const [demo, setDemo] = useState(false);
   useEffect(() => {
-    setDemo(isDemo());
-    return onDemoChange(() => setDemo(isDemo()));
+    const update = () => { const allowed = isDemo(); setDemo(allowed); if(allowed) installPlannerBridge(); };
+    const unsubscribe = onDemoChange(update);
+    if (DEMO_ONLY && isDemo()) enterDemo();
+    update();
+    return unsubscribe;
   }, []);
   useEffect(() => {
     if (DEMO_ONLY) return;
@@ -157,9 +161,15 @@ function Gate() {
     const { data } = supabase.auth.onAuthStateChange((e) => { if (e === "PASSWORD_RECOVERY") setResetting(true); });
     return () => data.subscription.unsubscribe();
   }, []);
+  useEffect(() => {
+    if (DEMO_ONLY && demo && window.location.pathname === "/" && window.location.hash === "#/calendario") {
+      // Preserve the activity query on legacy hash links from the ecosystem.
+      window.location.replace("/calendario" + window.location.search);
+    }
+  }, [demo]);
   if (loading) return <div className="min-h-screen bg-background" />;
   if (resetting) return <ResetPassword hasSession={!!session} onDone={() => { setResetting(false); window.history.replaceState(null, "", "/"); }} />;
-  if (!session && !demo) return <SignIn onDemo={enterDemo} />;
+  if (!session && !demo) return DEMO_ONLY ? <PersonalAccess onEnter={enterDemo} /> : <SignIn />;
   return (
     <FamilyProvider session={session} demo={!session && demo}>
       <AppShell>

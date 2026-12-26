@@ -1,10 +1,11 @@
 import { addDays, format, startOfWeek } from "date-fns";
-import { uid, type Activity } from "./family";
+import { uid, occurrencesBetween, type Activity } from "./family";
+import { clearPersonalAccess, hasLocalAccess } from "./personal-access";
 
 /**
- * Modo demostración: permite entrar sin usuario ni contraseña.
+ * Modo demostración: requiere la clave visible de ejemplo.
  * Todo se guarda solo en el navegador del visitante (localStorage), sin tocar
- * la base de datos real. Al salir, los datos de ejemplo se borran.
+ * la base de datos real. Al salir, se cierra la sesión; los datos de ejemplo se conservan.
  */
 /** Esta copia es solo de demostración: no se conecta a ninguna cuenta real. */
 export const DEMO_ONLY = true;
@@ -31,17 +32,18 @@ function write(key: string, value: unknown) {
 }
 
 export function isDemo(): boolean {
-  try { return localStorage.getItem(FLAG) === "1"; } catch { return false; }
+  return hasLocalAccess();
 }
 
 export function enterDemo() {
-  try { localStorage.setItem(FLAG, "1"); } catch { /* ignorar */ }
-  if (!localStorage.getItem(ACT)) seed();
+  if (!hasLocalAccess()) return;
+  try { localStorage.setItem(FLAG, "1"); if (!localStorage.getItem(ACT)) seed(); } catch { /* almacenamiento no disponible */ }
   window.dispatchEvent(new Event(EVENT));
 }
 
 export function exitDemo() {
-  try { [FLAG, ACT, SHOP, MEALS, PUSH].forEach((k) => localStorage.removeItem(k)); } catch { /* ignorar */ }
+  clearPersonalAccess();
+  try { localStorage.removeItem(FLAG); } catch { /* ignorar */ }
   window.dispatchEvent(new Event(EVENT));
 }
 
@@ -100,3 +102,26 @@ function seed() {
   });
   write(MEALS, meals);
 }
+
+/** The native portfolio bridge, scoped to the same-origin local demonstration. */
+type BridgeInput={id:string;title:string;date:string;time?:string;endTime?:string;source?:string;location?:string;description?:string;reminderMinutes?:number};
+const validDay = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v+"T12:00:00Z")) && new Date(v+"T12:00:00Z").toISOString().slice(0,10)===v;
+const validClock = (v: unknown): v is string => typeof v === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+const assertLocal = () => { if (!DEMO_ONLY || !hasLocalAccess()) throw Error("Acceso de demostración requerido"); };
+export const plannerBridge = {
+  add(input: BridgeInput): Activity {
+    assertLocal();
+    if(!input || typeof input.id!=="string" || !/^[a-z0-9_-]{4,150}$/i.test(input.id) || typeof input.title!=="string" || !input.title.trim() || input.title.length>200 || !validDay(input.date) || input.time!==undefined&&!validClock(input.time) || input.endTime!==undefined&&(!validClock(input.endTime)||input.time!==undefined&&input.endTime<=input.time)) throw Error("Datos de agenda inválidos");
+    enterDemo(); const rows=demoActivities.load(), old=rows.find(a=>a.id===input.id); if(old)return old;
+    const minutes=Number(input.reminderMinutes??15), row:Activity={id:input.id,title:input.title,date:input.date,start:input.time,end:input.endTime,responsible:"jordi",participants:[],category:input.source==="Surca"?"escapadas":"actividades",location:typeof input.location==="string"?input.location.slice(0,200):undefined,notes:[String(input.description||"").slice(0,3000),"Procedencia: "+String(input.source||"Oficina Virtual de Agentes").slice(0,100)].filter(Boolean).join("\n"),reminders:Number.isSafeInteger(minutes)&&minutes>0&&minutes<=10080?[{type:"before",minutes}]:[],recurrence:{freq:"none"},completedDates:[]};
+    demoActivities.save([...rows,row]); window.dispatchEvent(new Event("jec-planner-activities")); return row;
+  },
+  read(): Activity[] { assertLocal(); enterDemo(); return demoActivities.load(); },
+  conflicts(input: {id?:string;date:string;time:string;endTime?:string}) {
+    assertLocal(); enterDemo(); if(!validDay(input.date)||!validClock(input.time)||input.endTime!==undefined&&!validClock(input.endTime))throw Error("Fecha u hora inválida");
+    const start=new Date(input.date+"T00:00:00"), end=new Date(start); end.setHours(23,59,59,999);
+    const limit=input.endTime||input.time;
+    return occurrencesBetween(demoActivities.load(),start,end).filter(o=>!o.completed&&o.activity.id!==input.id&&o.activity.start&&o.activity.start<limit&&(o.activity.end?o.activity.end>input.time:o.activity.start>=input.time)).map(o=>({title:o.activity.title,date:input.date,start:o.activity.start,end:o.activity.end||o.activity.start}));
+  }
+};
+export function installPlannerBridge() { if (typeof window !== "undefined" && hasLocalAccess() && DEMO_ONLY) (window as Window & {JEC_Planner?: typeof plannerBridge}).JEC_Planner=plannerBridge; }

@@ -141,3 +141,35 @@
     color: var(--color-primary-foreground);
   }
 }
+
+/* Local presentation entrance, retaining the native planner's warm visual identity. */
+.pf-locked #root,#pf-welcome[hidden],#pf-error[hidden]{display:none!important}
+#pf-welcome{min-height:100vh;min-height:100svh;background:#f8f2e7;color:#412d26;padding:clamp(20px,5vw,68px);font-family:'Nunito Sans',system-ui,sans-serif;display:grid;align-content:center}
+#pf-welcome *{box-sizing:border-box}
+#pf-welcome .pf-shell{max-width:1180px;width:100%;margin:auto;border-radius:32px;background:#fffdfa;border:1px solid #e8dfd1;overflow:hidden;box-shadow:0 18px 66px #754a2b17;display:grid;grid-template-columns:1.13fr 1fr}
+#pf-welcome .pf-intro{padding:clamp(28px,5vw,72px);background:linear-gradient(145deg,#f9efde,#f4e3c9);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+#pf-welcome .pf-brand{display:flex;gap:14px;align-items:center;font-weight:800;letter-spacing:.03em;color:#83452f;font-size:.95rem;margin-bottom:clamp(24px,4vw,48px)}
+#pf-welcome .pf-brand img{width:53px;height:53px;border-radius:14px;box-shadow:0 4px 15px #8f5a321a}
+#pf-welcome h1,#pf-welcome h2{font-family:Lora,Georgia,serif;line-height:1.11;color:#492f25;margin:0;font-weight:600;letter-spacing:-.03em}
+#pf-welcome h1{font-size:clamp(2.4rem,4.35vw,4.2rem);max-width:11ch}
+#pf-welcome h1 span{display:block;color:#a9563b}
+#pf-welcome .pf-lead{font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.65;color:#775d4d;margin:22px 0 25px;max-width:44ch}
+#pf-welcome .pf-feature{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #d5bda36a;line-height:1.4}
+#pf-welcome .pf-feature i{font-style:normal;width:27px;text-align:center;flex:none;font-size:1.2rem}
+#pf-welcome .pf-feature strong{display:block;font-size:.97rem;color:#583b2e}
+#pf-welcome .pf-feature span{font-size:.84rem;color:#775e4e}
+#pf-welcome .pf-panel{padding:clamp(28px,4.7vw,68px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+#pf-welcome .pf-eyebrow{font-size:.77rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#a9563b;margin:0 0 12px}
+#pf-welcome h2{font-size:clamp(1.7rem,2.4vw,2.4rem);text-align:left}
+#pf-welcome .pf-sub{font-size:.98rem;line-height:1.5;color:#765c4d;margin:12px 0 25px}
+#pf-welcome label{display:block;margin:18px 0 8px;font-weight:800;font-size:.87rem;color:#634537}
+#pf-welcome input{background:#fffcf8;border:1px solid #d7cdbf;border-radius:12px;width:100%;max-width:100%;padding:14px 13px;font:inherit;font-size:.96rem;color:#493229;outline-offset:3px;box-shadow:none}
+#pf-welcome input:focus-visible,#pf-welcome button:focus-visible{outline:2px solid #a9563b}
+#pf-welcome input[aria-invalid=true]{border-color:#b62725}
+#pf-welcome .pf-hint{margin:8px 0;color:#7a6252;font-size:.78rem}
+#pf-welcome #pf-error{color:#a72424;margin:12px 0;font-size:.88rem;font-weight:800;line-height:1.3}
+#pf-welcome .pf-enter{margin-top:24px;width:100%;border:0;border-radius:14px;padding:15px;background:#a9563b;color:white;cursor:pointer;font:inherit;font-weight:800;text-align:center;box-shadow:0 8px 18px #a9563b30}
+#pf-welcome .pf-enter:hover{background:#91452e}
+#pf-welcome .pf-note{font-size:.79rem;line-height:1.45;color:#786556;padding-top:18px;margin:20px 0 0;border-top:1px solid #ebe2d5}
+@media(max-width:780px){#pf-welcome{padding:14px;align-content:start}#pf-welcome .pf-shell{grid-template-columns:minmax(0,1fr);border-radius:24px}#pf-welcome .pf-intro{padding:26px 24px}#pf-welcome .pf-brand{margin-bottom:20px}#pf-welcome h1{max-width:100%;font-size:2.55rem}#pf-welcome .pf-lead{margin:12px 0 16px;line-height:1.45}#pf-welcome .pf-feature{padding:8px 0}#pf-welcome .pf-panel{padding:28px 24px 32px}.pf-panel .pf-sub{margin:9px 0 14px!important}}
+@media(max-width:360px){#pf-welcome{padding:7px}#pf-welcome .pf-intro,#pf-welcome .pf-panel{padding-left:17px;padding-right:17px}#pf-welcome h1{font-size:2.2rem}}

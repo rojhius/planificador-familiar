@@ -37,13 +37,13 @@ describe("reminders", () => {
 });
 
 describe("family members", () => {
-  it("Loki and Nami are family members", () => {
+  it("fictional pets preserve the existing identifiers", () => {
     expect(MEMBERS.map((m) => m.id)).toContain("loki");
     expect(MEMBERS.map((m) => m.id)).toContain("nami");
-    expect(MEMBERS.find((m) => m.id === "loki")?.name).toBe("Loki");
-    expect(MEMBERS.find((m) => m.id === "nami")?.name).toBe("Nami");
+    expect(MEMBERS.find((m) => m.id === "loki")?.name).toBe("Toby");
+    expect(MEMBERS.find((m) => m.id === "nami")?.name).toBe("Luna");
   });
-  it("only Noelia and Jordi can be responsible", () => {
+  it("only the adult identifiers can be responsible", () => {
     expect(ADULT_IDS).toEqual(["noelia", "jordi"]);
     expect(RESPONSIBLES.map((m) => m.id)).toEqual(["noelia", "jordi"]);
   });

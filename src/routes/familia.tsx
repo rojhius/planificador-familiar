@@ -12,7 +12,7 @@ export const Route = createFileRoute("/familia")({
       { title: "Familia · Planificador familiar" },
       { name: "description", content: "Qué tiene que hacer cada miembro de la familia esta semana." },
       { property: "og:title", content: "Familia · Planificador familiar" },
-      { property: "og:description", content: "Resumen por persona: Noelia, Jordi, Júlia y Nil." },
+      { property: "og:description", content: "Resumen por persona de la familia de ejemplo." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

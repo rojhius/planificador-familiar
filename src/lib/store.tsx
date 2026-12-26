@@ -70,9 +70,12 @@ export function FamilyProvider({ session, demo = false, children }: { session: S
 
   useEffect(() => {
     if (demo) {
-      setActivities(demoActivities.load());
-      setReady(true);
-      return;
+      const refresh = () => setActivities(demoActivities.load());
+      const onStorage = (event: StorageEvent) => { if(event.key === "planificador-demo:activities") refresh(); };
+      refresh(); setReady(true);
+      window.addEventListener("jec-planner-activities", refresh);
+      window.addEventListener("storage", onStorage);
+      return () => {window.removeEventListener("jec-planner-activities", refresh);window.removeEventListener("storage", onStorage);};
     }
     let alive = true;
     const load = async () => {

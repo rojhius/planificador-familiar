@@ -14,12 +14,12 @@ export type MemberId = "noelia" | "jordi" | "julia" | "nil" | "loki" | "nami";
 export type CategoryId = "medicos" | "colegio" | "actividades" | "casa" | "compras" | "gestiones" | "paseos" | "veterinario" | "escapadas" | "comidas" | "otros";
 
 export const MEMBERS: { id: MemberId; name: string; initial: string }[] = [
-  { id: "noelia", name: "Noelia", initial: "N" },
-  { id: "jordi", name: "Jordi", initial: "J" },
-  { id: "julia", name: "Júlia", initial: "J" },
-  { id: "nil", name: "Nil", initial: "N" },
-  { id: "loki", name: "Loki", initial: "L" },
-  { id: "nami", name: "Nami", initial: "N" },
+  { id: "noelia", name: "Clara", initial: "C" },
+  { id: "jordi", name: "Marc", initial: "M" },
+  { id: "julia", name: "Iris", initial: "I" },
+  { id: "nil", name: "Leo", initial: "L" },
+  { id: "loki", name: "Toby", initial: "T" },
+  { id: "nami", name: "Luna", initial: "L" },
 ];
 
 /** Mascotas: aparecen en la familia y pueden ser destinatarias, pero no responsables. */

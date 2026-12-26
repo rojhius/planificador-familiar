@@ -67,7 +67,7 @@ export function SignIn({ onDemo }: { onDemo?: () => void } = {}) {
 
   const go = (m: typeof mode) => { setMode(m); setMsg(null); };
   const subtitle = mode === "in" ? "Entra con tu cuenta familiar."
-    : mode === "up" ? "Crea tu cuenta (solo Noelia y Jordi)."
+    : mode === "up" ? "Crea tu cuenta familiar autorizada."
     : "Escribe tu correo y te enviaremos un enlace para elegir una contraseña nueva.";
 
   return (

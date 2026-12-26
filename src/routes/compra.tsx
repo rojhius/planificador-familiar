@@ -11,7 +11,7 @@ export const Route = createFileRoute("/compra")({
   head: () => ({
     meta: [
       { title: "Lista de la compra · Planificador familiar" },
-      { name: "description", content: "Lista de la compra compartida en tiempo real entre Noelia y Jordi." },
+      { name: "description", content: "Lista de la compra de los miembros de ejemplo." },
       { property: "og:title", content: "Lista de la compra · Planificador familiar" },
       { property: "og:description", content: "Lo que falta en casa, sincronizado al momento." },
       { property: "og:type", content: "website" },
