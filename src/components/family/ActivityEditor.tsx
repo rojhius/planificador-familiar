@@ -10,7 +10,7 @@ import { useFamily } from "@/lib/store";
 
 const empty = (date?: string): Activity => ({
   id: uid(), title: "", date: date ?? format(new Date(), "yyyy-MM-dd"), start: "", end: "",
-  responsible: "jordi", participants: [], category: "otros", location: "", notes: "",
+  responsible: "adult2", participants: [], category: "otros", location: "", notes: "",
   reminders: [{ type: "before", minutes: 60 }], recurrence: { freq: "none" }, completedDates: [],
 });
 

@@ -34,12 +34,12 @@
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
   --color-success: var(--success);
-  --color-m-noelia: var(--m-noelia);
-  --color-m-jordi: var(--m-jordi);
-  --color-m-julia: var(--m-julia);
-  --color-m-nil: var(--m-nil);
-  --color-m-loki: var(--m-loki);
-  --color-m-nami: var(--m-nami);
+  --color-m-adult1: var(--m-adult1);
+  --color-m-adult2: var(--m-adult2);
+  --color-m-child1: var(--m-child1);
+  --color-m-child2: var(--m-child2);
+  --color-m-pet1: var(--m-pet1);
+  --color-m-pet2: var(--m-pet2);
   --color-c-medicos: var(--c-medicos);
   --color-c-colegio: var(--c-colegio);
   --color-c-actividades: var(--c-actividades);
@@ -78,12 +78,12 @@
   --ring: oklch(0.63 0.14 40);
   --success: oklch(0.62 0.11 150);
 
-  --m-noelia: oklch(0.68 0.13 10);
-  --m-jordi: oklch(0.58 0.09 235);
-  --m-julia: oklch(0.72 0.13 70);
-  --m-nil: oklch(0.62 0.11 150);
-  --m-loki: oklch(0.66 0.05 250);
-  --m-nami: oklch(0.68 0.14 55);
+  --m-adult1: oklch(0.68 0.13 10);
+  --m-adult2: oklch(0.58 0.09 235);
+  --m-child1: oklch(0.72 0.13 70);
+  --m-child2: oklch(0.62 0.11 150);
+  --m-pet1: oklch(0.66 0.05 250);
+  --m-pet2: oklch(0.68 0.14 55);
 
   --c-medicos: oklch(0.66 0.14 18);
   --c-colegio: oklch(0.62 0.1 245);

@@ -1,5 +1,5 @@
 import { addDays, format, startOfWeek } from "date-fns";
-import { uid, occurrencesBetween, type Activity } from "./family";
+import { uid, occurrencesBetween, type Activity, type MemberId } from "./family";
 import { clearPersonalAccess, hasLocalAccess } from "./personal-access";
 
 /**
@@ -57,9 +57,21 @@ export const demoPush = {
   set: (on: boolean) => write(PUSH, on),
 };
 
+const legacyMembers: Record<number, string> = {"1692767645":"adult1","896035491":"adult2","1279066314":"child1","228849900":"child2","3438918404":"pet1","2570703050":"pet2"};
+function neutralMember(v: MemberId): MemberId {
+  if (typeof v !== "string") return v;
+  let h = 2166136261;
+  for (let i=0;i<v.length;i++) h=Math.imul(h^v.charCodeAt(i),16777619)>>>0;
+  return (legacyMembers[h] || v) as MemberId;
+}
+function neutralActivities(rows: Activity[]): Activity[] {
+  if (!Array.isArray(rows)) return [];
+  return rows.map(a => a && typeof a === "object" ? {...a, responsible:neutralMember(a.responsible), participants:Array.isArray(a.participants)?a.participants.map(neutralMember):a.participants} : a);
+}
+
 export const demoActivities = {
-  load: () => read<Activity[]>(ACT, []),
-  save: (list: Activity[]) => write(ACT, list),
+  load: () => { const rows=read<Activity[]>(ACT, []); const normalized=neutralActivities(rows); if(JSON.stringify(rows)!==JSON.stringify(normalized)) write(ACT,normalized); return normalized; },
+  save: (list: Activity[]) => write(ACT, neutralActivities(list)),
 };
 export const demoShopping = {
   load: () => read<DemoShoppingItem[]>(SHOP, []),
@@ -81,13 +93,13 @@ function seed() {
   const d = (n: number) => format(addDays(today, n), "yyyy-MM-dd");
   const base = { participants: [], reminders: [], recurrence: { freq: "none" as const }, completedDates: [] };
   const activities: Activity[] = [
-    { ...base, id: uid(), title: "Revisión pediatra", date: d(1), start: "10:30", responsible: "noelia", participants: ["julia"], category: "medicos", location: "Centro de salud", reminders: [{ type: "dayBefore" }] },
-    { ...base, id: uid(), title: "Natación", date: d(0), start: "17:30", end: "18:30", responsible: "jordi", participants: ["nil"], category: "actividades", recurrence: { freq: "weekly" } },
-    { ...base, id: uid(), title: "Paseo con los perros", date: d(0), start: "08:00", responsible: "jordi", participants: ["loki", "nami"], category: "paseos", recurrence: { freq: "daily" } },
-    { ...base, id: uid(), title: "Reunión de tutoría", date: d(3), start: "16:00", responsible: "noelia", participants: ["nil"], category: "colegio" },
-    { ...base, id: uid(), title: "Vacuna anual", date: d(5), start: "12:00", responsible: "jordi", participants: ["nami"], category: "veterinario" },
-    { ...base, id: uid(), title: "Pagar recibo de la luz", date: d(2), responsible: "noelia", category: "gestiones" },
-    { ...base, id: uid(), title: "Cena con los abuelos", date: d(6), start: "21:00", responsible: "jordi", participants: ["julia", "nil"], category: "comidas" },
+    { ...base, id: uid(), title: "Revisión pediatra", date: d(1), start: "10:30", responsible: "adult1", participants: ["child1"], category: "medicos", location: "Centro de salud", reminders: [{ type: "dayBefore" }] },
+    { ...base, id: uid(), title: "Natación", date: d(0), start: "17:30", end: "18:30", responsible: "adult2", participants: ["child2"], category: "actividades", recurrence: { freq: "weekly" } },
+    { ...base, id: uid(), title: "Paseo con los perros", date: d(0), start: "08:00", responsible: "adult2", participants: ["pet1", "pet2"], category: "paseos", recurrence: { freq: "daily" } },
+    { ...base, id: uid(), title: "Reunión de tutoría", date: d(3), start: "16:00", responsible: "adult1", participants: ["child2"], category: "colegio" },
+    { ...base, id: uid(), title: "Vacuna anual", date: d(5), start: "12:00", responsible: "adult2", participants: ["pet2"], category: "veterinario" },
+    { ...base, id: uid(), title: "Pagar recibo de la luz", date: d(2), responsible: "adult1", category: "gestiones" },
+    { ...base, id: uid(), title: "Cena con los abuelos", date: d(6), start: "21:00", responsible: "adult2", participants: ["child1", "child2"], category: "comidas" },
   ];
   write(ACT, activities);
   demoShopping.save([]);
@@ -113,7 +125,7 @@ export const plannerBridge = {
     assertLocal();
     if(!input || typeof input.id!=="string" || !/^[a-z0-9_-]{4,150}$/i.test(input.id) || typeof input.title!=="string" || !input.title.trim() || input.title.length>200 || !validDay(input.date) || input.time!==undefined&&!validClock(input.time) || input.endTime!==undefined&&(!validClock(input.endTime)||input.time!==undefined&&input.endTime<=input.time)) throw Error("Datos de agenda inválidos");
     enterDemo(); const rows=demoActivities.load(), old=rows.find(a=>a.id===input.id); if(old)return old;
-    const minutes=Number(input.reminderMinutes??15), row:Activity={id:input.id,title:input.title,date:input.date,start:input.time,end:input.endTime,responsible:"jordi",participants:[],category:input.source==="Surca"?"escapadas":"actividades",location:typeof input.location==="string"?input.location.slice(0,200):undefined,notes:[String(input.description||"").slice(0,3000),"Procedencia: "+String(input.source||"Oficina Virtual de Agentes").slice(0,100)].filter(Boolean).join("\n"),reminders:Number.isSafeInteger(minutes)&&minutes>0&&minutes<=10080?[{type:"before",minutes}]:[],recurrence:{freq:"none"},completedDates:[]};
+    const minutes=Number(input.reminderMinutes??15), row:Activity={id:input.id,title:input.title,date:input.date,start:input.time,end:input.endTime,responsible:"adult2",participants:[],category:input.source==="Surca"?"escapadas":"actividades",location:typeof input.location==="string"?input.location.slice(0,200):undefined,notes:[String(input.description||"").slice(0,3000),"Procedencia: "+String(input.source||"Oficina Virtual de Agentes").slice(0,100)].filter(Boolean).join("\n"),reminders:Number.isSafeInteger(minutes)&&minutes>0&&minutes<=10080?[{type:"before",minutes}]:[],recurrence:{freq:"none"},completedDates:[]};
     demoActivities.save([...rows,row]); window.dispatchEvent(new Event("jec-planner-activities")); return row;
   },
   read(): Activity[] { assertLocal(); enterDemo(); return demoActivities.load(); },

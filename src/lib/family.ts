@@ -10,22 +10,22 @@ import {
 } from "date-fns";
 import { fromZonedTime, formatInTimeZone } from "date-fns-tz";
 
-export type MemberId = "noelia" | "jordi" | "julia" | "nil" | "loki" | "nami";
+export type MemberId = "adult1" | "adult2" | "child1" | "child2" | "pet1" | "pet2";
 export type CategoryId = "medicos" | "colegio" | "actividades" | "casa" | "compras" | "gestiones" | "paseos" | "veterinario" | "escapadas" | "comidas" | "otros";
 
 export const MEMBERS: { id: MemberId; name: string; initial: string }[] = [
-  { id: "noelia", name: "Clara", initial: "C" },
-  { id: "jordi", name: "Marc", initial: "M" },
-  { id: "julia", name: "Iris", initial: "I" },
-  { id: "nil", name: "Leo", initial: "L" },
-  { id: "loki", name: "Toby", initial: "T" },
-  { id: "nami", name: "Luna", initial: "L" },
+  { id: "adult1", name: "Clara", initial: "C" },
+  { id: "adult2", name: "Marc", initial: "M" },
+  { id: "child1", name: "Iris", initial: "I" },
+  { id: "child2", name: "Leo", initial: "L" },
+  { id: "pet1", name: "Toby", initial: "T" },
+  { id: "pet2", name: "Luna", initial: "L" },
 ];
 
 /** Mascotas: aparecen en la familia y pueden ser destinatarias, pero no responsables. */
-export const PET_IDS: MemberId[] = ["loki", "nami"];
+export const PET_IDS: MemberId[] = ["pet1", "pet2"];
 /** Sólo los adultos pueden figurar como responsables; los peques siguen siendo destinatarios. */
-export const ADULT_IDS: MemberId[] = ["noelia", "jordi"];
+export const ADULT_IDS: MemberId[] = ["adult1", "adult2"];
 export const RESPONSIBLES: { id: MemberId; name: string; initial: string }[] = MEMBERS.filter((m) => ADULT_IDS.includes(m.id));
 
 export const CATEGORIES: { id: CategoryId; name: string; emoji: string }[] = [

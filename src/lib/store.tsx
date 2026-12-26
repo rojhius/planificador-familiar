@@ -10,7 +10,7 @@ import { occurrencesBetween, reminderLabel, reminderTime, uid, type Activity } f
 
 /**
  * Shared data layer backed by Lovable Cloud. Every screen reads/writes through
- * this provider; changes sync live between Noelia's and Jordi's devices.
+ * this provider; the connected store synchronizes authorized devices; the public example uses local records.
  */
 type EditorState = { open: boolean; activity?: Activity | undefined; date?: string | undefined };
 

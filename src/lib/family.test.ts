@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ADULT_IDS, MEMBERS, occursOn, PET_IDS, reminderTime, pushReminderTime, duePushReminders, RESPONSIBLES, type Activity } from "./family";
 
 const a = (over: Partial<Activity>): Activity => ({
-  id: "x", title: "t", date: "2026-10-20", responsible: "jordi", participants: [], category: "otros",
+  id: "x", title: "t", date: "2026-10-20", responsible: "adult2", participants: [], category: "otros",
   reminders: [], recurrence: { freq: "none" }, completedDates: [], ...over,
 });
 
@@ -38,22 +38,22 @@ describe("reminders", () => {
 
 describe("family members", () => {
   it("fictional pets preserve the existing identifiers", () => {
-    expect(MEMBERS.map((m) => m.id)).toContain("loki");
-    expect(MEMBERS.map((m) => m.id)).toContain("nami");
-    expect(MEMBERS.find((m) => m.id === "loki")?.name).toBe("Toby");
-    expect(MEMBERS.find((m) => m.id === "nami")?.name).toBe("Luna");
+    expect(MEMBERS.map((m) => m.id)).toContain("pet1");
+    expect(MEMBERS.map((m) => m.id)).toContain("pet2");
+    expect(MEMBERS.find((m) => m.id === "pet1")?.name).toBe("Toby");
+    expect(MEMBERS.find((m) => m.id === "pet2")?.name).toBe("Luna");
   });
   it("only the adult identifiers can be responsible", () => {
-    expect(ADULT_IDS).toEqual(["noelia", "jordi"]);
-    expect(RESPONSIBLES.map((m) => m.id)).toEqual(["noelia", "jordi"]);
+    expect(ADULT_IDS).toEqual(["adult1", "adult2"]);
+    expect(RESPONSIBLES.map((m) => m.id)).toEqual(["adult1", "adult2"]);
   });
   it("the little ones are recipients only", () => {
-    expect(MEMBERS.map((m) => m.id)).toContain("julia");
-    expect(MEMBERS.map((m) => m.id)).toContain("nil");
-    expect(RESPONSIBLES.map((m) => m.id)).not.toContain("julia");
-    expect(RESPONSIBLES.map((m) => m.id)).not.toContain("nil");
-    expect(RESPONSIBLES.map((m) => m.id)).not.toContain("loki");
-    expect(RESPONSIBLES.map((m) => m.id)).not.toContain("nami");
+    expect(MEMBERS.map((m) => m.id)).toContain("child1");
+    expect(MEMBERS.map((m) => m.id)).toContain("child2");
+    expect(RESPONSIBLES.map((m) => m.id)).not.toContain("child1");
+    expect(RESPONSIBLES.map((m) => m.id)).not.toContain("child2");
+    expect(RESPONSIBLES.map((m) => m.id)).not.toContain("pet1");
+    expect(RESPONSIBLES.map((m) => m.id)).not.toContain("pet2");
   });
   it("the whole family is not a member of its own", () => {
     expect(MEMBERS.map((m) => m.id)).not.toContain("familia");
@@ -73,7 +73,7 @@ describe("push reminders", () => {
     expect(pushReminderTime({ type: "dayBefore" }, "2026-10-27").toISOString()).toBe("2026-10-26T18:00:00.000Z");
   });
   it("reminders are eligible regardless of responsible or recipients", () => {
-    const activity = a({ date: "2026-10-27", start: "14:00", responsible: "noelia", participants: ["nil"], reminders: [{ type: "before", minutes: 15 }] });
+    const activity = a({ date: "2026-10-27", start: "14:00", responsible: "adult1", participants: ["child2"], reminders: [{ type: "before", minutes: 15 }] });
     expect(duePushReminders([activity], new Date("2026-10-27T12:45:30Z"))).toHaveLength(1);
   });
   it("does not send completed occurrences or future reminders", () => {
@@ -102,7 +102,7 @@ describe("push reminders", () => {
 import { duePushReminders as dueAt } from "./family";
 describe("custom day-and-time reminder", () => {
   it("goes out in the morning check of the chosen day, once", () => {
-    const a = { id: "x", title: "T", date: "2026-11-05", start: "18:00", responsible: "jordi", participants: [], category: "otros",
+    const a = { id: "x", title: "T", date: "2026-11-05", start: "18:00", responsible: "adult2", participants: [], category: "otros",
       reminders: [{ type: "at", at: "2026-11-04T16:30" }], recurrence: { freq: "daily" }, completedDates: [] } as unknown as import("./family").Activity;
     expect(dueAt([a], new Date("2026-11-04T07:00:00Z"), 24 * 3_600_000)).toHaveLength(1);
     expect(dueAt([a], new Date("2026-11-03T07:00:00Z"), 24 * 3_600_000)).toHaveLength(0);

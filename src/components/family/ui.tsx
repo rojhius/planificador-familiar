@@ -6,8 +6,8 @@ import { useFamily } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 export const memberBg: Record<MemberId, string> = {
-  noelia: "bg-m-noelia", jordi: "bg-m-jordi", julia: "bg-m-julia", nil: "bg-m-nil",
-  loki: "bg-m-loki", nami: "bg-m-nami",
+  adult1: "bg-m-adult1", adult2: "bg-m-adult2", child1: "bg-m-child1", child2: "bg-m-child2",
+  pet1: "bg-m-pet1", pet2: "bg-m-pet2",
 };
 export const catBg: Record<CategoryId, string> = {
   medicos: "bg-c-medicos", colegio: "bg-c-colegio", actividades: "bg-c-actividades", casa: "bg-c-casa",
